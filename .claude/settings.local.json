@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(__NEW_LINE__ cd /Users/M324550/Documents/MERCK_PROJECTS/CLAUDE_CONFIG/app-claude-config)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(curl:*)",
+      "Bash(cat:*)",
+      "Bash(sha256sum:*)",
+      "Skill(jira-commit)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git mv *)",
+      "Bash(git rm *)",
+      "WebFetch(domain:carbon.liquid.merck.design)",
+      "Bash(tar -tzf /Users/M324550/Documents/MERCK_PROJECTS/REACT/mysite-fe/packages/liquid-design-liquid-design-react-2.7.5.tgz)",
+      "Bash(git checkout *)",
+      "Bash(git check-ignore *)",
+      "Bash(pnpm build *)",
+      "Bash(pkill -f \"vite --mode dev\")",
+      "Bash(pnpm add *)",
+      "Bash(python3 *)",
+      "Bash(npx tsc *)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(pnpm tsc *)",
+      "Skill(framework-detector)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node --max-old-space-size=4096 node_modules/.bin/tsc --noEmit)",
+      "Bash(node_modules/.bin/tsc *)",
+      "Bash(node_modules/.bin/ts-node -r tsconfig-paths/register --transpile-only -e 'require\\('\\\\''./src/modules/notifications/services/notification.service'\\\\''\\); require\\('\\\\''./src/modules/notifications/controllers/notification.controller'\\\\''\\); require\\('\\\\''./src/modules/notifications/routes'\\\\''\\); console.log\\('\\\\''notifications OK'\\\\''\\)')",
+      "Bash(node_modules/.bin/ts-node -r tsconfig-paths/register --transpile-only -e 'require\\('\\\\''./src/modules/users/services/user.service'\\\\''\\); require\\('\\\\''./src/modules/users/controllers/user.controller'\\\\''\\); require\\('\\\\''./src/modules/users/routes'\\\\''\\); console.log\\('\\\\''users OK'\\\\''\\)')",
+      "Bash(node_modules/.bin/ts-node *)",
+      "Bash(npm test *)",
+      "Bash(git stash *)",
+      "Bash(npx ts-node *)",
+      "Bash(NODE_ENV=dev node -e ' *)",
+      "Bash(NODE_ENV=dev node -e \"console.log\\('test'\\); process.exit\\(0\\)\")",
+      "Bash(echo \"Exit code: $?\")",
+      "Bash(NODE_ENV=dev node *)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledPlugins": {
+    "aaione-everything-claude-code@cpd-aaione-everything-claude-code": true
+  }
+}

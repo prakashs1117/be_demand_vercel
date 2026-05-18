@@ -1,0 +1,27 @@
+{
+  "packageManager": "pnpm",
+  "framework": "vite-react",
+  "detectedLibraries": {
+    "i18n": null,
+    "styling": { "package": "tailwindcss", "apiStyle": "utility classes only" },
+    "uiLibrary": { "package": "@radix-ui/* + @mui/material", "apiStyle": "Radix primitives (shadcn-style in src/components/ui/) + MUI for supplemental" },
+    "icons": { "package": "lucide-react + @mui/icons-material", "apiStyle": "import { IconName } from 'lucide-react' (prefer) or @mui/icons-material" },
+    "stateServer": null,
+    "stateClient": { "package": "React Context (custom store)", "apiStyle": "useStore() from src/app/lib/store.tsx" },
+    "forms": { "package": "react-hook-form", "apiStyle": "useForm() + zodResolver" },
+    "validation": { "package": "zod", "apiStyle": "z.schema() + zodResolver from @hookform/resolvers/zod" },
+    "routing": { "package": "react-router", "apiStyle": "react-router v7 — useNavigate / Link / Route" },
+    "http": null,
+    "dates": { "package": "date-fns", "apiStyle": "format() / parseISO()" },
+    "testing": null,
+    "classNames": { "package": "clsx + tailwind-merge", "apiStyle": "cn() from src/app/components/ui/utils.ts" },
+    "animation": { "package": "motion", "apiStyle": "motion.div / AnimatePresence" },
+    "charts": { "package": "recharts", "apiStyle": "BarChart / LineChart / PieChart" },
+    "dnd": { "package": "react-dnd + react-dnd-html5-backend", "apiStyle": "useDrag / useDrop" }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "missingCritical": ["i18n", "testing"]
+}

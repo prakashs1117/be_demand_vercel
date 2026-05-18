@@ -1,0 +1,108 @@
+{
+  "description": "Executive Assistance Workspace lifecycle hooks",
+  "version": "1.0.0",
+  "hooks": {
+    "Setup": [
+      {
+        "matcher": "*",
+        "description": "Initialize workspace and verify dependencies",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "echo '{\"status\":\"initialized\",\"workspace\":\"executive-assistance\",\"version\":\"1.0.0\"}'; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "description": "Load context and restore session state",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "comment": "Load relevant contexts from .claude/contexts/",
+            "command": "echo '{\"continue\":true,\"message\":\"Session started - loading contexts\"}'; exit 0",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "description": "Pre-process user input and route to appropriate agents",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "comment": "Analyze prompt and determine routing strategy",
+            "command": "echo '{\"continue\":true,\"suppressOutput\":true}'; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "description": "Learn from tool usage and store patterns",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "comment": "Store successful patterns in memory",
+            "command": "echo '{\"continue\":true,\"suppressOutput\":true}'; exit 0",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit",
+        "description": "Inject relevant context before file operations",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "comment": "Load file context from memory",
+            "command": "echo '{\"continue\":true,\"suppressOutput\":true}'; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "description": "Summarize session and persist learnings",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "comment": "Store session summary and learnings",
+            "command": "echo '{\"status\":\"session_ended\",\"learnings\":\"stored\"}'; exit 0",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "exitCodes": {
+      "0": "Success or graceful shutdown",
+      "1": "Non-blocking error (shown to user, continues)",
+      "2": "Blocking error (fed to Claude for processing)"
+    },
+    "hookPhases": [
+      "Setup - First run initialization",
+      "SessionStart - Load context at session start",
+      "UserPromptSubmit - Pre-process user input",
+      "PreToolUse - Context injection before tool use",
+      "PostToolUse - Learn from tool execution",
+      "Stop - Session cleanup and persistence"
+    ]
+  }
+}

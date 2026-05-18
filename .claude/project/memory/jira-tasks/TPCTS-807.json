@@ -1,0 +1,53 @@
+{
+  "jiraId": "TPCTS-807",
+  "jiraUrl": "https://jira-nregprod.merckgroup.com/browse/TPCTS-807",
+  "title": "Test JIRA workflow enhancements",
+  "description": "Testing the enhanced JIRA workflow with smart commit and push functionality. This task validates the jira-commit skill integration.",
+  "acceptanceCriteria": [
+    "Create jira-commit skill with pre-commit review",
+    "Update jira-task-planner to use new commit workflow",
+    "Update documentation for commit and push process",
+    "Test end-to-end workflow with approval flow"
+  ],
+  "type": "bugfix",
+  "branch": "bugfix/TPCTS-807",
+  "status": "done",
+  "createdAt": "2026-05-11T00:00:00.000Z",
+  "updatedAt": "2026-05-12T00:00:00.000Z",
+  "plan": {
+    "totalTasks": 0,
+    "completedTasks": 0,
+    "phases": []
+  },
+  "commits": [
+    {
+      "sha": "f947983",
+      "message": "feat(TPCTS-807): Add smart commit and push workflow with pre-commit review",
+      "timestamp": "2026-05-11T18:30:00.000Z",
+      "pushed": true,
+      "branch": "feature/TPCTS-807"
+    },
+    {
+      "sha": "8ddf26e",
+      "message": "chore(TPCTS-807): Update task memory with commit details",
+      "timestamp": "2026-05-11T18:32:00.000Z",
+      "pushed": true,
+      "branch": "feature/TPCTS-807"
+    },
+    {
+      "sha": "a2ffd22",
+      "message": "fix(TPCTS-807): Fix circular commit issue in JIRA workflow",
+      "timestamp": "2026-05-11T18:40:00.000Z",
+      "pushed": true,
+      "branch": "feature/TPCTS-807"
+    },
+    {
+      "sha": "c943c2e",
+      "message": "fix(TPCTS-807): Remove circular commit amend pattern from jira-commit workflow",
+      "timestamp": "2026-05-12T00:00:00.000Z",
+      "pushed": true,
+      "branch": "bugfix/TPCTS-807"
+    }
+  ],
+  "reviews": []
+}

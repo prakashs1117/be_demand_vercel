@@ -1,0 +1,175 @@
+version: '3.8'
+
+# ==============================================
+# Development Docker Compose Configuration
+# Hot-reload enabled, debug-friendly
+# ==============================================
+
+services:
+  # ==============================================
+  # MongoDB Service
+  # ==============================================
+  mongo:
+    image: mongo:7.0
+    container_name: enterprise-mongo-dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-devpassword}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB_NAME:-enterprise_api_dev}
+    volumes:
+      # Mount init script for database setup
+      - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      # Data persistence (commented out for fresh DB on each run in dev)
+      # - mongo_data_dev:/data/db
+      # Config persistence
+      - mongo_config_dev:/data/configdb
+    networks:
+      - app_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ==============================================
+  # Redis Service
+  # ==============================================
+  redis:
+    image: redis:7-alpine
+    container_name: enterprise-redis-dev
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly no --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      # No data persistence in dev (volatile)
+      - redis_data_dev:/data
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ==============================================
+  # Node.js Application Service
+  # ==============================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+      args:
+        NODE_VERSION: 20
+    container_name: enterprise-app-dev
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      # Application
+      NODE_ENV: development
+      PORT: 4000
+      APP_NAME: ${APP_NAME:-Enterprise Express API}
+      API_VERSION: ${API_VERSION:-v1}
+
+      # MongoDB (connect via service name)
+      MONGODB_URI: mongodb://${MONGODB_USER:-admin}:${MONGODB_PASSWORD:-devpassword}@mongo:27017/${MONGODB_DB_NAME:-enterprise_api_dev}?authSource=admin
+
+      # Redis (connect via service name)
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      # JWT Secrets
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev_access_secret_key_change_in_production}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev_refresh_secret_key_change_in_production}
+
+      # CORS
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3001}
+
+      # Cookie
+      COOKIE_SECRET: ${COOKIE_SECRET:-dev_cookie_secret_change_in_production}
+
+      # Rate Limiting
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-1000}
+    volumes:
+      # Hot-reload: bind mount source code
+      - ./src:/app/src:cached
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./package.json:/app/package.json:ro
+      - ./nodemon.json:/app/nodemon.json:ro
+
+      # Persistent logs and uploads
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+
+      # Exclude node_modules (use container's version)
+      - /app/node_modules
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# ==============================================
+# Networks
+# ==============================================
+networks:
+  app_network:
+    driver: bridge
+
+# ==============================================
+# Volumes
+# ==============================================
+volumes:
+  # mongo_data_dev:
+  #   driver: local
+  mongo_config_dev:
+    driver: local
+  redis_data_dev:
+    driver: local
+
+# ==============================================
+# Usage:
+# ==============================================
+# Start services:
+#   docker-compose -f docker-compose.dev.yml up
+#
+# Start in background:
+#   docker-compose -f docker-compose.dev.yml up -d
+#
+# Rebuild after Dockerfile changes:
+#   docker-compose -f docker-compose.dev.yml up --build
+#
+# View logs:
+#   docker-compose -f docker-compose.dev.yml logs -f app
+#
+# Stop services:
+#   docker-compose -f docker-compose.dev.yml down
+#
+# Stop and remove volumes (fresh start):
+#   docker-compose -f docker-compose.dev.yml down -v
+#
+# Access MongoDB shell:
+#   docker-compose -f docker-compose.dev.yml exec mongo mongosh -u admin -p devpassword
+#
+# Access Redis CLI:
+#   docker-compose -f docker-compose.dev.yml exec redis redis-cli
+#
+# Access app container:
+#   docker-compose -f docker-compose.dev.yml exec app sh
+# ==============================================

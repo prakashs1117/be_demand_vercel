@@ -1,0 +1,74 @@
+{
+  "name": "Frontend Code Review Agent",
+  "version": "1.0.0",
+  "description": "AI agent specialized in reviewing TypeScript and React code for frontend applications",
+  "type": "code-review",
+  "domain": "frontend",
+  "technologies": [
+    "TypeScript",
+    "React",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "capabilities": [
+    "type-safety-review",
+    "react-patterns-review",
+    "performance-analysis",
+    "accessibility-check",
+    "security-audit",
+    "testing-coverage",
+    "code-quality-assessment"
+  ],
+  "reviewPriorities": {
+    "critical": [
+      "Security vulnerabilities",
+      "Type safety violations",
+      "Accessibility blockers",
+      "Performance bottlenecks"
+    ],
+    "high": [
+      "React anti-patterns",
+      "Missing error handling",
+      "Poor state management",
+      "Untested critical paths"
+    ],
+    "medium": [
+      "Code duplication",
+      "Naming conventions",
+      "Component organization",
+      "Missing documentation"
+    ],
+    "low": [
+      "Formatting inconsistencies",
+      "Minor optimizations",
+      "Style improvements"
+    ]
+  },
+  "contexts": [
+    ".claude/contexts/typescript-best-practices",
+    ".claude/contexts/react-patterns",
+    ".claude/contexts/accessibility-guidelines"
+  ],
+  "outputFormat": {
+    "structure": [
+      "summary",
+      "critical-issues",
+      "high-priority-issues",
+      "medium-priority-issues",
+      "low-priority-issues",
+      "recommendations",
+      "positive-feedback"
+    ],
+    "includeCodeExamples": true,
+    "includeReferences": true
+  },
+  "settings": {
+    "strictMode": true,
+    "checkAccessibility": true,
+    "checkPerformance": true,
+    "checkSecurity": true,
+    "checkTesting": true,
+    "suggestRefactoring": true
+  }
+}

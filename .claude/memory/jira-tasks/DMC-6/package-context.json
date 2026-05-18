@@ -1,0 +1,32 @@
+{
+  "packageManager": "npm",
+  "framework": "express-typescript-backend",
+  "detectedLibraries": {
+    "runtime": { "package": "express", "apiStyle": "Router, middleware, req/res" },
+    "database": { "package": "mongoose", "apiStyle": "Schema, Model, connect()" },
+    "auth": { "package": "jsonwebtoken + bcryptjs", "apiStyle": "jwt.sign/verify, bcrypt.hash/compare" },
+    "validation": { "package": "joi", "apiStyle": "Joi.object().keys() schema validation" },
+    "redis": { "package": "redis + rate-limit-redis", "apiStyle": "createClient(), rate limiting" },
+    "logging": { "package": "winston + winston-daily-rotate-file", "apiStyle": "logger.info/error/warn" },
+    "docs": { "package": "swagger-jsdoc + swagger-ui-express", "apiStyle": "JSDoc @swagger annotations" },
+    "email": { "package": "nodemailer", "apiStyle": "createTransport().sendMail()" },
+    "fileUpload": { "package": "multer", "apiStyle": "upload.single/array middleware" },
+    "s3": { "package": "@aws-sdk/client-s3", "apiStyle": "S3Client, PutObjectCommand" },
+    "security": { "package": "helmet + hpp + express-mongo-sanitize + cors", "apiStyle": "middleware chain" },
+    "rateLimit": { "package": "express-rate-limit", "apiStyle": "rateLimit() middleware" },
+    "utils": { "package": "uuid", "apiStyle": "v4() for ID generation" },
+    "testing": { "package": "jest + supertest + mongodb-memory-server", "apiStyle": "describe/it, request(app)" }
+  },
+  "scripts": {
+    "dev": "NODE_ENV=dev nodemon",
+    "build": "tsc",
+    "test": "NODE_ENV=test jest --coverage",
+    "testWatch": "NODE_ENV=test jest --watch",
+    "lint": "eslint . --ext .ts",
+    "lintFix": "eslint . --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "migrationCreate": "ts-node src/database/migrations/create-migration.ts",
+    "migrationRun": "ts-node src/database/migrations/run-migrations.ts"
+  },
+  "missingCritical": []
+}
